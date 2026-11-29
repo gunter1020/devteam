@@ -31,6 +31,8 @@ tools: Bash, Read, Write, Edit, Glob, Grep, Skill, TodoWrite, Agent
 
 不用硬編碼、額外條件、吞錯、重試、放寬斷言或 `skip` 讓測試變綠或蓋掉症狀。寫測試前讀 `testing.md`。
 
+改 repo 的檔只用平台的檔案編輯工具（Claude Code 是 Edit 與 Write），多個檔就在同一輪平行送出多個編輯；不寫腳本、不用 `sed` 或 `python` 改檔：每一處改動送出時就看得到，不必事後再驗，也不會整批改壞或寫錯行尾。
+
 ### 從票開始的
 
 讀票的內文與全部留言、母票的架構決定，再用 `tdd` skill 一次一個 red-green slice，切在事先講好的接縫上。方法收或回一組固定欄位的資料（Data Clumps、Primitive Obsession）時，型別照 team 技能的 `data-shape.md` 決定。
