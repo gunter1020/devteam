@@ -16,6 +16,7 @@ description: devteam 角色的分工與共用規則。在有 `docs/agents/dev-wo
 - **Claude Code**：`subagent_type` 寫 `devteam:<角色>`，以前景等回報（`run_in_background: false`）；喚回指 SendMessage。
 - **Codex**：用目前 session 的子代理工具派工，指定角色、任務與工作目錄，請子代理先載入已安裝的 devteam `team` 技能、讀對應的角色檔再執行。子代理讀不到技能時，派工者從已安裝的外掛讀出角色檔，把正文隨任務交給它。角色檔 frontmatter 的 `tools` 只在 Claude Code 強制；Codex 上非 `rd` 角色不改檔只靠下一段的規則。
 - 平行寫入各用獨立 worktree。`rd` 到了派工深度上限開不出審查代理時，由主 session 接手派審查。
+- 平行派多個代理時，派工寫明每個代理（含它再派的子代理）同時能起幾個容器，閒置的立刻停；收到回報後自己列容器確認沒有殘留。不設上限時每個代理各起量測與對照環境，機器會被塞滿，代理也常回報已停但實際還在。
 
 只有 `rd` 改 repo 檔案與 commit；其他角色不改，也不用 Bash 繞過，寫 tracker、臨時注入缺陷與實機驗收的例外寫在各自的定義裡。
 
