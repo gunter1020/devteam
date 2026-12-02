@@ -16,9 +16,11 @@
 - **從哪裡查**：README、既有的 `AGENTS.md`／`CLAUDE.md`、產品畫面的文案、部署 workflow（合併就部署到哪裡）。
 - **要問使用者的**：使用者是誰（推得出時請他確認）；有沒有別的停點（例如合併就部署到某個環境、碰正式資料、對外寄信）。
 
-## `CONTEXT.md`（選用）
+## `GLOSSARY.md`（選用）
 
-詞彙表。沒有時不在這裡建：角色遇到缺口會交給 `domain-modeling`。
+詞彙表；多個 context 的 repo 在根目錄用 `GLOSSARY-MAP.md` 指向各自的那一份。沒有時不在這裡建：角色遇到缺口會交給 `domain-modeling`。
+
+repo 還留著舊名 `CONTEXT.md`／`CONTEXT-MAP.md` 時列為「不符」，建議 `git mv` 成新名並改掉引用它的檔——mattpocock/skills v1.3 起只讀新名。
 
 ## `docs/agents/issue-tracker.md`
 

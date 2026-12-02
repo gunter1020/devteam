@@ -20,7 +20,7 @@ claude plugin marketplace add gunter1020/devteam
 claude plugin install devteam@gunter-plugins
 ```
 
-依任務另裝 [mattpocock/skills](https://github.com/mattpocock/skills) 的開發與審查技能，以及畫面量測用的 [agent-browser](https://github.com/vercel-labs/agent-browser)。使用 agent-browser CLI 的執行環境也要有該指令。
+依任務另裝 [mattpocock/skills](https://github.com/mattpocock/skills) v1.3 以上的開發與審查技能（詞彙表檔名從這版起是 `GLOSSARY.md`），以及畫面量測用的 [agent-browser](https://github.com/vercel-labs/agent-browser)。使用 agent-browser CLI 的執行環境也要有該指令。
 
 ## 在專案使用
 

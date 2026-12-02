@@ -27,7 +27,7 @@ description: devteam 角色的分工與共用規則。在有 `docs/agents/dev-wo
 | 檔案 | 節 |
 | --- | --- |
 | `AGENTS.md` | 產品的使用者是誰；角色另外要停下來問的事；一行指向 `docs/agents/` |
-| `CONTEXT.md` | 詞彙（選用） |
+| `GLOSSARY.md` | 詞彙（選用）；根目錄有 `GLOSSARY-MAP.md` 時照它找到所屬 context 的那一份 |
 | `docs/agents/issue-tracker.md` | 讀寫票的指令、〈什麼該變成票〉、〈Definition of Done〉 |
 | `docs/agents/triage-labels.md` | 類別、狀態與手動維護的標籤字串 |
 | `docs/agents/dev-workflow.md` | 〈指令〉、〈分支、commit 與合併〉、〈畫面〉（選用）、〈實機驗收〉（選用；有這一節就是交付前必做） |
@@ -37,7 +37,7 @@ description: devteam 角色的分工與共用規則。在有 `docs/agents/dev-wo
 
 ## 每個角色都照做
 
-- 詞彙用 `CONTEXT.md` 定義的詞，不漂到它 `_Avoid_` 的同義詞。要用的概念不在詞彙表裡，先想是不是在發明這個專案不用的語言；真的有缺口就交給 `domain-modeling`。
+- 詞彙用 `GLOSSARY.md` 定義的詞，不漂到它 `_Avoid_` 的同義詞。要用的概念不在詞彙表裡，先想是不是在發明這個專案不用的語言；真的有缺口就交給 `domain-modeling`。
 - 「使用者」指 `AGENTS.md` 說的產品使用者，不含維護者。講使用者體驗的描述用使用者看得懂的白話，不用工程比喻。
 - 找不到問題就說沒有，不湊清單。
 - 縮票上的範圍、做不可逆的改動，只有使用者能決定：停下來問他，不交給代理、不自己定。
