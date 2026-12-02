@@ -13,7 +13,7 @@ devteam 的角色只寫通用的做法，專案的事實由契約提供。契約
 
 先 `git fetch`，記下盤點的基準 commit，並看 `git status`。
 
-照 `contract.md` 每一節的「從哪裡查」去讀：既有的 `AGENTS.md`／`CLAUDE.md`、`CONTEXT.md`、`docs/agents/`、套件與建置設定的 scripts、CI workflow、PR 範本、`gh label list`、repo 設定與主線的保護規則、最近合併的 PR 與 commit、最近關閉的票、畫面與樣式檔、測試目錄。
+照 `contract.md` 每一節的「從哪裡查」去讀：既有的 `AGENTS.md`／`CLAUDE.md`、`GLOSSARY.md`（與舊名 `CONTEXT.md`）、`docs/agents/`、套件與建置設定的 scripts、CI workflow、PR 範本、`gh label list`、repo 設定與主線的保護規則、最近合併的 PR 與 commit、最近關閉的票、畫面與樣式檔、測試目錄。
 
 也盤點 repo 自己的角色與技能目錄（Claude Code 的 `.claude/agents/`、`.claude/skills/`，Codex 的 `.codex/agents/`、`.agents/skills/`）：與 devteam 角色做同一件事的（例如 repo 自己的 `qa`），列一列「要決定」問留著或併進 devteam，並 `grep` 出引用它的檔（指南、skill 的 description），決定移除時一起改。
 
