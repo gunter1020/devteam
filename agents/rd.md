@@ -31,6 +31,8 @@ tools: Bash, Read, Write, Edit, Glob, Grep, Skill, TodoWrite, Agent
 
 不用硬編碼、額外條件、吞錯、重試、放寬斷言或 `skip` 讓測試變綠或蓋掉症狀。寫測試前讀 `testing.md`。
 
+每個 slice 轉綠就 commit 並照 `dev-workflow.md`〈分支、commit 與合併〉push 分支（還不開 PR），有票時在票上留一行做到哪個 slice、下一個是什麼：你中途停掉時，接手的人從分支與票續作。
+
 ### 從票開始的
 
 讀票的內文與全部留言、母票的架構決定，再用 Skill 載入 `tdd` 照做，一次一個 red-green slice，切在事先講好的接縫上。方法收或回一組固定欄位的資料（Data Clumps、Primitive Obsession）時，型別照 team 技能的 `data-shape.md` 決定。

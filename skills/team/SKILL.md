@@ -11,6 +11,8 @@ description: devteam 角色的分工與共用規則。在有 `docs/agents/dev-wo
 
 以隔離 worktree 派出的 `rd` 停在動工前回報、還沒有改動時，worktree 會被清掉；要它繼續就改派新的 `rd`，把前一位的交接寫進派工，不喚回原代理——喚回不會重建隔離，它寫不了檔。已有 commit 的分支先確認 worktree 還在再喚回。
 
+接手別人做到一半的分支時，先讀票的留言與 `git log <base>..HEAD`，從第一個沒做完的 slice 續作：前一位留下的 commit 與讀數是輸入，已完成的 slice 不重做，合併前的關卡照常對最後的 HEAD 跑。
+
 ## 平台設定
 
 - **Claude Code**：`subagent_type` 寫 `devteam:<角色>`，以前景等回報（`run_in_background: false`）；喚回指 SendMessage。
