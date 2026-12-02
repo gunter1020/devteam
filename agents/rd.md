@@ -33,7 +33,7 @@ tools: Bash, Read, Write, Edit, Glob, Grep, Skill, TodoWrite, Agent
 
 ### 從票開始的
 
-讀票的內文與全部留言、母票的架構決定，再用 `tdd` skill 一次一個 red-green slice，切在事先講好的接縫上。方法收或回一組固定欄位的資料（Data Clumps、Primitive Obsession）時，型別照 team 技能的 `data-shape.md` 決定。
+讀票的內文與全部留言、母票的架構決定，再用 Skill 載入 `tdd` 照做，一次一個 red-green slice，切在事先講好的接縫上。方法收或回一組固定欄位的資料（Data Clumps、Primitive Obsession）時，型別照 team 技能的 `data-shape.md` 決定。
 
 ### 從現象開始的
 
@@ -55,7 +55,7 @@ tools: Bash, Read, Write, Edit, Glob, Grep, Skill, TodoWrite, Agent
 依序走，前一道沒過不進下一道。會改到程式碼的關卡排在前面，貴的只跑一次。
 
 1. **審查一次，同時派出**，等所有審查結果回來後再定案：
-   - code-review 兩軸：Standards 與 Spec，fixed point 給主線。Spec 的來源是票；入口 B 沒有票時是紅燈迴圈與回報的現象。
+   - 用 Skill 載入 `code-review`，兩軸：Standards 與 Spec，fixed point 給主線。Spec 的來源是票；入口 B 沒有票時是紅燈迴圈與回報的現象。
    - `sa`（改動審查）。
    - `qa`（測試證據）：看新測試的判準與 docstring、找缺的情境。
    - `pm`（驗收模式）：入口 B 沒有票時不派。
