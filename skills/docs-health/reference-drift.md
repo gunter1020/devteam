@@ -8,7 +8,8 @@
 
 1. **文件寫了程式樹裡的檔案路徑**：AGENTS.md、CLAUDE.md、README、`docs/`、規格裡指到程式樹底下單一檔案的路徑（如 `backend/src/tenant/merge.ts`），列為容易漂移，建議改寫成模組與函式名。
    - 不帶目錄的檔名（`mapping.ts`、`tenant.test.ts`）也算：它一樣會在改名時失效。
-   - 只寫到模組資料夾的不算；含萬用字元的 pattern（`support-*.test.ts`、`src/**/*.graphql`）指的不是單一檔案，也不算。
+   - 不帶目錄、含萬用字元的檔名 pattern（`support-*.test.ts`）也算：它綁著檔案的命名方式，改名時一樣失效。
+   - 只寫到模組資料夾的不算；帶目錄的萬用字元 pattern（`src/**/*.graphql`）描述的是整棵樹的一類檔，也不算。
    - 讀者要照著動手的檔不算：生成檔、設定檔、環境檔、migration 目錄、指令要指定的入口檔，以及指令或工具拿來當輸入的原始碼（如 codegen 讀的 schema 模組）——它們的路徑本身就是操作的一部分。
 2. **路徑與連結已經不存在**：文件裡反引號中的路徑與 Markdown 相對連結，逐一用 `test -e` 對基準 commit 驗證；不帶目錄的檔名用 `git ls-files '*/<檔名>' '<檔名>'` 在整棵樹找。不進版控、照 README 在本機建的檔（`.env`）標明後略過。
 3. **文件引用的識別字已經不存在**：反引號裡看得出是程式名稱的寫法——camelCase、PascalCase、含底線的 CONSTANT_CASE，可帶呼叫的括號如 `teamMembers(today)`——在程式裡要找得到。比對對象是去掉註解的程式：`git grep -nw <名稱> -- ':!*.md'` 的命中全在註解裡，就算不存在，因為只剩舊註解提到的名稱正是漂移的結果。
