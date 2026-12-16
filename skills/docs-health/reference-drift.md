@@ -6,12 +6,19 @@
 
 先列出這個 repo 的**程式樹**（放原始碼與測試的目錄，如 `src/`、`tests/`、`backend/src/`）與註解語法，下面四項都以它為準。每一項附出處 `檔:行` 與驗證用的指令。
 
-1. **文件寫了程式樹裡的檔案路徑**：AGENTS.md、CLAUDE.md、README、`docs/`、規格裡指到程式樹底下單一檔案的路徑（如 `backend/src/tenant/merge.ts`），列為容易漂移，建議改寫成模組與函式名。只寫到模組資料夾的不算；讀者要照著動手的檔也不算——生成檔、設定檔、環境檔、migration 目錄、指令要指定的入口檔。
-2. **路徑與連結已經不存在**：文件裡反引號中的路徑與 Markdown 相對連結，逐一用 `test -e` 對基準 commit 驗證。不進版控、照 README 在本機建的檔（`.env`）標明後略過。
-3. **文件引用的識別字已經不存在**：反引號裡看得出是程式名稱的寫法——camelCase、PascalCase、CONSTANT_CASE，可帶呼叫的括號如 `teamMembers(today)`——在程式裡要找得到。比對對象是去掉註解的程式：`git grep -nw <名稱> -- ':!*.md'` 的命中全在註解裡，就算不存在，因為只剩舊註解提到的名稱正是漂移的結果。
-4. **註解寫了檔名或已不存在的名稱**：
-   - 程式註解裡的程式檔名（`*.ts`、`*.vue`、`*.py`……，可帶目錄），列為容易漂移；工具認的固定檔名（`*.config.ts`、`codegen.ts`）搬不動，不算。
-   - 註解裡的 camelCase 名稱用第 3 項的方法查存在。別的系統、套件的 API 名稱與產品用語（`loadPolicy`、`iPhone`）不是漂移，列成「外部名稱」並寫明出處，給第 3 項的修法當允許清單的初稿。
+1. **文件寫了程式樹裡的檔案路徑**：AGENTS.md、CLAUDE.md、README、`docs/`、規格裡指到程式樹底下單一檔案的路徑（如 `backend/src/tenant/merge.ts`），列為容易漂移，建議改寫成模組與函式名。
+   - 不帶目錄的檔名（`mapping.ts`、`tenant.test.ts`）也算：它一樣會在改名時失效。
+   - 只寫到模組資料夾的不算；含萬用字元的 pattern（`support-*.test.ts`、`src/**/*.graphql`）指的不是單一檔案，也不算。
+   - 讀者要照著動手的檔不算：生成檔、設定檔、環境檔、migration 目錄、指令要指定的入口檔，以及指令或工具拿來當輸入的原始碼（如 codegen 讀的 schema 模組）——它們的路徑本身就是操作的一部分。
+2. **路徑與連結已經不存在**：文件裡反引號中的路徑與 Markdown 相對連結，逐一用 `test -e` 對基準 commit 驗證；不帶目錄的檔名用 `git ls-files '*/<檔名>' '<檔名>'` 在整棵樹找。不進版控、照 README 在本機建的檔（`.env`）標明後略過。
+3. **文件引用的識別字已經不存在**：反引號裡看得出是程式名稱的寫法——camelCase、PascalCase、含底線的 CONSTANT_CASE，可帶呼叫的括號如 `teamMembers(today)`——在程式裡要找得到。比對對象是去掉註解的程式：`git grep -nw <名稱> -- ':!*.md'` 的命中全在註解裡，就算不存在，因為只剩舊註解提到的名稱正是漂移的結果。
+   - 沒有底線的全大寫單字（`TODO`、`FORBIDDEN`）不算名稱，碰巧像 PascalCase 的檔名（`Dockerfile`、`AGENTS.md`）也不算：查它們只會誤報。
+   - 別的系統、套件的名稱（cs-inbox 的 `checkClaimRelease`、HRM 的 `AccountLimit`）列成「外部名稱」並寫明出處，與第 4 項同一份清單：它們本來就不在這個 repo。
+   - 外部物件上的成員（`GraphQLError.toJSON`、`.toJSON()`）不查：成員屬於別人的型別，這個 repo 的程式不必出現它。
+4. **註解寫了檔名或已不存在的名稱**：範圍是版控裡每一種有註解語法的文字檔，不只主要語言——Dockerfile、yml、conf 的 `#`，SQL 的 `--`，Vue 的 `<!-- -->`。
+   - 註解裡的程式檔名（`*.ts`、`*.vue`、`*.py`……，可帶目錄），列為容易漂移；工具認的固定檔名（`*.config.ts`、`codegen.ts`）搬不動，不算。
+   - 註解裡的 camelCase 名稱用第 3 項的方法查存在。別的系統、套件的 API 名稱、別的 repo 的檔名、套件名與產品用語（`loadPolicy`、`postgres.js`、`iPhone`）不是漂移，列成「外部名稱」並寫明出處，給〈修法〉的允許清單當初稿。
+   - 生成檔（工具產出的 migration SQL、codegen 的輸出）不列入這一項，裡面的漂移只在報告附註：它們不能手改，要改的是產生它們的來源。
 
 全小寫的單字與 PascalCase 不在第 4 項查：前者與表名、欄名、設定鍵分不開，後者與產品名（PostgreSQL、GraphQL）分不開，誤報會淹掉真的漂移。
 
