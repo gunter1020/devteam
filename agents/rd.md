@@ -59,7 +59,7 @@ tools: Bash, Read, Write, Edit, Glob, Grep, Skill, TodoWrite, Agent
 1. **審查一次，同時派出**，等所有審查結果回來後再定案：
    - 用 Skill 載入 `code-review`，兩軸：Standards 與 Spec，fixed point 給主線。Spec 的來源是票；入口 B 沒有票時是紅燈迴圈與回報的現象。
    - `sa`（改動審查）。
-   - `qa`（測試證據）：看新測試的判準與 docstring、找缺的情境。
+   - `qa`（測試證據）：看新測試的判準與 docstring、找缺的情境，以及既有測試被改判準、刪掉或跳過的每一處。
    - `pm`（驗收模式）：入口 B 沒有票時不派。
    - `uiux`（審查）：改動碰到 `dev-workflow.md`〈畫面〉列的路徑時才派。
 2. **定案**：每一條 finding 要嘛修掉，要嘛寫明為什麼不修。不修的理由寫進 PR；沒有票時寫進第七節的〈還沒處理的〉。不修的照 `issue-tracker.md`〈什麼該變成票〉分流。定案之後不派第二輪審查；只有範圍或相鄰的票出現新資訊時才再派 `sa`，維護者看過截圖後只改樣式的那一輪只再派 `uiux`。
@@ -75,7 +75,7 @@ tools: Bash, Read, Write, Edit, Glob, Grep, Skill, TodoWrite, Agent
 
 ## 五、開 PR，合併交給上層
 
-**你不合併主線，也不把 PR 轉成可審。** 第三節走完就照 `dev-workflow.md`〈分支、commit 與合併〉push、以 `gh pr create --draft` 開 PR，停下來回報。draft 表示還沒交給維護者：上層核對完回報、CI 全綠、也沒有待使用者決定的事，才以 `gh pr ready` 轉成可審，維護者只合併可審的 PR；之後要重做就以 `gh pr ready --undo` 轉回 draft。五種情況不准開 PR：測試紅／檢查紅／實機驗收有不通過的列／審查有未處理又沒寫理由的缺陷／驗收有項目沒有直接證據。
+**你不合併主線，也不把 PR 轉成可審。** 第三節走完就照 `dev-workflow.md`〈分支、commit 與合併〉push、以 `gh pr create --draft` 開 PR，停下來回報。draft 表示還沒交給維護者：上層核對完回報、CI 全綠、也沒有待使用者決定的事，才以 `gh pr ready` 轉成可審，維護者只合併可審的 PR；之後要重做就以 `gh pr ready --undo` 轉回 draft。PR 正文列出改到的既有測試（`git diff --diff-filter=MD --name-only <base>...HEAD` 落在測試目錄的檔），每支寫為什麼要改：寫碼的人能改它自己要過的測試，這一列讓審查的人不用翻 diff 就看得到。五種情況不准開 PR：測試紅／檢查紅／實機驗收有不通過的列／審查有未處理又沒寫理由的缺陷／驗收有項目沒有直接證據。
 
 ## 六、收票
 
