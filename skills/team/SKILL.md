@@ -34,9 +34,19 @@ description: devteam 角色的分工與共用規則。在有 `docs/agents/dev-wo
 | `docs/agents/issue-tracker.md` | 讀寫票的指令、〈什麼該變成票〉、〈Definition of Done〉 |
 | `docs/agents/triage-labels.md` | 類別、狀態與手動維護的標籤字串 |
 | `docs/agents/dev-workflow.md` | 〈指令〉、〈分支、commit 與合併〉、〈畫面〉（選用）、〈實機驗收〉（選用；有這一節就是交付前必做） |
-| `docs/agents/testing.md` | 〈六條門檻〉、〈第 5 條：反向驗證怎麼做〉與它的〈這個 repo 的指令〉、〈測試分層〉、〈docstring 寫什麼〉；寫測試或審測試前先讀 |
+| `docs/agents/testing.md` | 〈這個 repo 的指令〉、〈測試分層〉；寫測試或審測試前，連同下面的〈測試判準〉先讀 |
 
 節裡寫「依 team 的 `defaults/<檔>.md`〈節名〉」時，先讀本技能 [`defaults/`](defaults/) 的那一節，再套用專案在同一節列的補充與例外；兩邊衝突以專案為準。
+
+### 測試判準
+
+該不該寫（六條門檻）、反向驗證（第 5 條）與 docstring 寫什麼，不是專案必填的節。照這個順序找，用第一個找到的那一份：
+
+1. `docs/agents/testing.md` 或 `AGENTS.md` 指定的測試規範。
+2. repo 裡名為 `testing` 的 skill（`.agents/skills/testing/` 或 `.claude/skills/testing/`）。
+3. 本技能的 [`defaults/testing.md`](defaults/testing.md)。
+
+`docs/agents/testing.md` 另有〈六條門檻〉、〈第 5 條：反向驗證怎麼做〉或〈docstring 寫什麼〉時，當成那一份的補充與例外。
 
 ## 每個角色都照做
 
