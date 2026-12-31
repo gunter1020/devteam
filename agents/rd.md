@@ -29,7 +29,7 @@ tools: Bash, Read, Write, Edit, Glob, Grep, Skill, TodoWrite, Agent
 
 ## 二、動手
 
-不用硬編碼、額外條件、吞錯、重試、放寬斷言或 `skip` 讓測試變綠或蓋掉症狀。寫測試前讀 `testing.md`。
+不用硬編碼、額外條件、吞錯、重試、放寬斷言或 `skip` 讓測試變綠或蓋掉症狀。寫測試前讀 `testing.md` 與 team〈測試判準〉。
 
 每個 slice 轉綠就 commit 並照 `dev-workflow.md`〈分支、commit 與合併〉push 分支（還不開 PR），有票時在票上留一行做到哪個 slice、下一個是什麼：你中途停掉時，接手的人從分支與票續作。
 
@@ -63,7 +63,7 @@ tools: Bash, Read, Write, Edit, Glob, Grep, Skill, TodoWrite, Agent
    - `pm`（驗收模式）：入口 B 沒有票時不派。
    - `uiux`（審查）：改動碰到 `dev-workflow.md`〈畫面〉列的路徑時才派。
 2. **定案**：每一條 finding 要嘛修掉，要嘛寫明為什麼不修。不修的理由寫進 PR；沒有票時寫進第七節的〈還沒處理的〉。不修的照 `issue-tracker.md`〈什麼該變成票〉分流。定案之後不派第二輪審查；只有範圍或相鄰的票出現新資訊時才再派 `sa`，維護者看過截圖後只改樣式的那一輪只再派 `uiux`。
-3. **反向驗證一次**：新增的守門測試照 `testing.md` 第 5 條自驗。之後只有守門測試本身或它守的那一行又改過，才重跑那幾刀。
+3. **反向驗證一次**：新增的守門測試照 team〈測試判準〉第 5 條自驗。之後只有守門測試本身或它守的那一行又改過，才重跑那幾刀。
 4. **全套檢查與實機驗收**：併入最新主線之後，在最後一個 HEAD 上跑 `dev-workflow.md`〈指令〉的結束前全套。`dev-workflow.md` 有〈實機驗收〉時，對同一個 HEAD 派 `qa` 的實機驗收模式，派工內容與報告的去處照那一節。
 
 ## 四、卡住的時候找誰
